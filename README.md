@@ -137,7 +137,7 @@ build, тести, назви комітів та запуск Docker.
 
 ## Staging
 
-https://universum-clinic.onrender.com
+https://universum-clinic.onrender.com/health
 
 Для розгортання використовується Render та Docker.
 Після успішного CI у main запускається деплой.
