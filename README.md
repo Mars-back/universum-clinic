@@ -94,3 +94,34 @@ npm.cmd run check
 
 Перевіряються форматування, ESLint, синтаксис, smoke-test та автоматичні тести.
 Перед commit та push перевірки запускаються через Husky.
+
+## Тестування
+
+Запуск всіх тестів:
+
+    make test
+
+Окремий запуск:
+
+- make unit — unit-тести.
+- make integration — інтеграційні тести.
+- make e2e — E2E-тест.
+- make coverage — перевірка покриття.
+- make mutation — мутаційне тестування.
+
+На Windows без Make:
+
+    npm.cmd test
+    npm.cmd run test:unit
+    npm.cmd run test:integration
+    npm.cmd run test:e2e
+    npm.cmd run test:coverage
+    npm.cmd run mutation
+
+Для тестів використовуються окремі бази SQLite.
+E2E перевіряє збереження даних після перезапуску сервера.
+
+Всього 29 тестів. Покриття idempotency.js становить 100%.
+Після доповнення unit-тестів Stryker виявляє 23 із 23 мутантів.
+
+Звіт: standards/mutation-report.md.
