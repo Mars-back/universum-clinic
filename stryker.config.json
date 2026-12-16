@@ -1,0 +1,13 @@
+{
+  "mutate": ["src/idempotency.js"],
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "node --test tests/unit/idempotency.test.js"
+  },
+  "coverageAnalysis": "off",
+  "concurrency": 2,
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "jsonReporter": {
+    "fileName": "reports/mutation/mutation.json"
+  }
+}

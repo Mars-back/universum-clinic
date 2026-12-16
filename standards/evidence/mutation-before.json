@@ -1,0 +1,302 @@
+{
+  "files": {
+    "src/idempotency.js": {
+      "language": "javascript",
+      "mutants": [
+        {
+          "id": "0",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.126\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 1.0856\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + undefined\n    - 'patient-001'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'patient-001'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.3868\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.9034\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2472\n  type: 'test'\n  ...\n\r\n1..5\n# tests 5\n\r\n# suites 0\n\r\n# pass 3\n\r\n# fail 2\n\r\n# cancelled 0\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 128.333\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 2, "line": 14 }, "start": { "column": 32, "line": 4 } }
+        },
+        {
+          "id": "1",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.6295\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 1.0887\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + undefined\n    - 'patient-001'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'patient-001'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.3746\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 1.1584\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.3212\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n# pass 3\n\r\n# fail 2\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 119.3479\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 26, "line": 5 }, "start": { "column": 7, "line": 5 } }
+        },
+        {
+          "id": "3",
+          "mutatorName": "EqualityOperator",
+          "replacement": "value !== undefined",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nnot ok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.1025\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:6:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:7:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.9204\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + undefined\n    - 'patient-001'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'patient-001'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.3117\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.7417\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2356\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n\r\n# suites 0\n\r\n# pass 2\n\r\n# fail 3\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 97.4538\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 26, "line": 5 }, "start": { "column": 7, "line": 5 } }
+        },
+        {
+          "id": "2",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nnot ok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.202\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:6:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:7:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.2341\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.7173\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.5887\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2198\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n\r\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 102.4418\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 26, "line": 5 }, "start": { "column": 7, "line": 5 } }
+        },
+        {
+          "id": "5",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.5133\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.3372\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.8018\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.7443\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.1667\n  type: 'test'\n  ...\n\r\n1..5\n# tests 5\n\r\n# suites 0\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 165.3283\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 65, "line": 9 }, "start": { "column": 7, "line": 9 } }
+        },
+        {
+          "id": "4",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nnot ok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 2.3073\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:6:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:7:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.6917\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 1.467\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 1.2617\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n  ---\n  duration_ms: 0.4356\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 178.6229\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 4, "line": 7 }, "start": { "column": 28, "line": 5 } }
+        },
+        {
+          "id": "7",
+          "mutatorName": "LogicalOperator",
+          "replacement": "typeof value !== 'string' && !/^[!-~]{1,128}$/.test(value)",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.7477\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.3794\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.9708\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.7807\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2056\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 182.3263\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 65, "line": 9 }, "start": { "column": 7, "line": 9 } }
+        },
+        {
+          "id": "6",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.4234\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.2963\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 1.1616\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n  ---\n  duration_ms: 2.9189\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.5795\n  type: 'test'\n  ...\n\r\n1..5\n# tests 5\n# suites 0\n# pass 4\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 195.1241\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 65, "line": 9 }, "start": { "column": 7, "line": 9 } }
+        },
+        {
+          "id": "8",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "status": "Survived",
+          "testsCompleted": 1,
+          "location": { "end": { "column": 32, "line": 9 }, "start": { "column": 7, "line": 9 } }
+        },
+        {
+          "id": "9",
+          "mutatorName": "EqualityOperator",
+          "replacement": "typeof value === 'string'",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.6737\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.4552\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 1.1566\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 2.985\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2603\n  type: 'test'\n  ...\n\r\n1..5\n# tests 5\n# suites 0\n# pass 4\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 145.4583\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 32, "line": 9 }, "start": { "column": 7, "line": 9 } }
+        },
+        {
+          "id": "10",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.0803\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.243\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.6807\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.6334\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.1781\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 106.2956\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 32, "line": 9 }, "start": { "column": 24, "line": 9 } }
+        },
+        {
+          "id": "11",
+          "mutatorName": "BooleanLiteral",
+          "replacement": "/^[!-~]{1,128}$/.test(value)",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.0799\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.3407\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.7571\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.7119\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.162\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n\r\n# suites 0\n\r\n# pass 3\n\r\n# fail 2\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 109.0344\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 65, "line": 9 }, "start": { "column": 36, "line": 9 } }
+        },
+        {
+          "id": "12",
+          "mutatorName": "Regex",
+          "replacement": "/[!-~]{1,128}$/",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.1649\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.1988\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.7246\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.6516\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.1752\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 107.801\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 53, "line": 9 }, "start": { "column": 37, "line": 9 } }
+        },
+        {
+          "id": "13",
+          "mutatorName": "Regex",
+          "replacement": "/^[!-~]{1,128}/",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.2078\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.2195\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.761\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.7039\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.1787\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 111.8017\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 53, "line": 9 }, "start": { "column": 37, "line": 9 } }
+        },
+        {
+          "id": "14",
+          "mutatorName": "Regex",
+          "replacement": "/^[!-~]$/",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.0719\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nnot ok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.2714\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.7233\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.7994\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2974\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 109.4468\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 53, "line": 9 }, "start": { "column": 37, "line": 9 } }
+        },
+        {
+          "id": "15",
+          "mutatorName": "Regex",
+          "replacement": "/^[^!-~]{1,128}$/",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n  ---\n  duration_ms: 1.0704\n  type: 'test'\n  ...\n# Subtest: Правильний ключ повертається без змін\nnot ok 2 - Правильний ключ повертається без змін\n  ---\n  duration_ms: 0.2693\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:10:1'\n  failureType: 'testCodeFailure'\n  error: 'Неправильний Idempotency-Key.'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    httpError (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:3:17)\n    invalid (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/errors.js:9:10)\n    readKey (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:68:15)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:11:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: Ключ із пробілом відхиляється\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.8684\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 1.0006\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2424\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 110.4221\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 53, "line": 9 }, "start": { "column": 37, "line": 9 } }
+        },
+        {
+          "id": "16",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.0522\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.1744\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nnot ok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.701\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:14:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    status: 400\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:15:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.6218\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.1697\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 91.8333\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 4, "line": 11 }, "start": { "column": 67, "line": 9 } }
+        },
+        {
+          "id": "17",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "status": "Survived",
+          "testsCompleted": 1,
+          "location": { "end": { "column": 50, "line": 10 }, "start": { "column": 19, "line": 10 } }
+        },
+        {
+          "id": "18",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "status": "Survived",
+          "testsCompleted": 1,
+          "location": { "end": { "column": 2, "line": 18 }, "start": { "column": 35, "line": 16 } }
+        },
+        {
+          "id": "19",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.6522\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.23\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.8062\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nnot ok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.6248\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:18:1'\n  failureType: 'testCodeFailure'\n  error: 'Digest method not supported'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    new Hash (node:internal/crypto/hash:101:19)\n    createHash (node:crypto:139:10)\n    fingerprint (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/src/idempotency.js:79:12)\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:19:16)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.1822\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n# pass 4\n\r\n# fail 1\n# cancelled 0\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 103.1181\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 29, "line": 17 }, "start": { "column": 21, "line": 17 } }
+        },
+        {
+          "id": "20",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.042\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.1755\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.7396\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nnot ok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 1.3877\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:18:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Values have same structure but are not reference-equal:\n    \n    Buffer(32) [Uint8Array] [\n      3,\n      124,\n      146,\n      20,\n      238,\n      247,\n      76,\n      195,\n      136,\n      127,\n      58,\n      79,\n      8,\n      91,\n      78,\n      23,\n      215,\n      98,\n      128,\n      218,\n      253,\n      39,\n      59,\n      14,\n      225,\n      96,\n      192,\n      156,\n      75,\n      161,\n      207,\n      212\n    ]\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    0: 3\n    1: 124\n    2: 146\n    3: 20\n    4: 238\n    5: 247\n    6: 76\n    7: 195\n    8: 136\n    9: 127\n    10: 58\n    11: 79\n    12: 8\n    13: 91\n    14: 78\n    15: 23\n    16: 215\n    17: 98\n    18: 128\n    19: 218\n    20: 253\n    21: 39\n    22: 59\n    23: 14\n    24: 225\n    25: 96\n    26: 192\n    27: 156\n    28: 75\n    29: 161\n    30: 207\n    31: 212\n  actual:\n    0: 3\n    1: 124\n    2: 146\n    3: 20\n    4: 238\n    5: 247\n    6: 76\n    7: 195\n    8: 136\n    9: 127\n    10: 58\n    11: 79\n    12: 8\n    13: 91\n    14: 78\n    15: 23\n    16: 215\n    17: 98\n    18: 128\n    19: 218\n    20: 253\n    21: 39\n    22: 59\n    23: 14\n    24: 225\n    25: 96\n    26: 192\n    27: 156\n    28: 75\n    29: 161\n    30: 207\n    31: 212\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:19:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.219\n  type: 'test'\n  ...\n\r\n1..5\n\r\n# tests 5\n# suites 0\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n# todo 0\n\r\n# duration_ms 106.2216\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 72, "line": 17 }, "start": { "column": 67, "line": 17 } }
+        },
+        {
+          "id": "21",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "statusReason": "TAP version 13\n\r\n# Subtest: Відсутній ключ дозволений\n\r\nok 1 - Відсутній ключ дозволений\n\r\n  ---\n  duration_ms: 1.5962\n  type: 'test'\n  ...\n\r\n# Subtest: Правильний ключ повертається без змін\n\r\nok 2 - Правильний ключ повертається без змін\n\r\n  ---\n  duration_ms: 0.2961\n  type: 'test'\n  ...\n\r\n# Subtest: Ключ із пробілом відхиляється\n\r\nok 3 - Ключ із пробілом відхиляється\n\r\n  ---\n  duration_ms: 0.9599\n  type: 'test'\n  ...\n\r\n# Subtest: Однакові дані мають однаковий хеш\n\r\nok 4 - Однакові дані мають однаковий хеш\n\r\n  ---\n  duration_ms: 0.7084\n  type: 'test'\n  ...\n\r\n# Subtest: Конфлікт ключів повертає 409\n\r\nnot ok 5 - Конфлікт ключів повертає 409\n\r\n  ---\n  duration_ms: 0.2225\n  type: 'test'\n  location: 'D:\\\\projects\\\\universum_clinic_task2\\\\.stryker-tmp\\\\sandbox-R8uplu\\\\tests\\\\unit\\\\idempotency.test.js:22:1'\n  failureType: 'testCodeFailure'\n  error: \"Cannot read properties of undefined (reading 'status')\"\n  code: 'ERR_TEST_FAILURE'\n  name: 'TypeError'\n  stack: |-\n    TestContext.<anonymous> (file:///D:/projects/universum_clinic_task2/.stryker-tmp/sandbox-R8uplu/tests/unit/idempotency.test.js:23:26)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n\r\n1..5\n\r\n# tests 5\n\r\n# suites 0\n\r\n# pass 4\n\r\n# fail 1\n\r\n# cancelled 0\n\r\n# skipped 0\n\r\n# todo 0\n\r\n# duration_ms 108.6521\n",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "killedBy": ["0"],
+          "location": { "end": { "column": 2, "line": 22 }, "start": { "column": 28, "line": 20 } }
+        },
+        {
+          "id": "22",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "status": "Survived",
+          "testsCompleted": 1,
+          "location": { "end": { "column": 79, "line": 21 }, "start": { "column": 25, "line": 21 } }
+        }
+      ],
+      "source": "import { createHash } from 'node:crypto';\nimport { httpError, invalid } from './errors.js';\n\nexport function readKey(value) {\n  if (value === undefined) {\n    return undefined;\n  }\n\n  if (typeof value !== 'string' || !/^[!-~]{1,128}$/.test(value)) {\n    throw invalid('Неправильний Idempotency-Key.');\n  }\n\n  return value;\n}\n\nexport function fingerprint(data) {\n  return createHash('sha256').update(JSON.stringify(data)).digest('hex');\n}\n\nexport function conflict() {\n  return httpError(409, 'Цей Idempotency-Key вже використано з іншими даними.');\n}\n"
+    }
+  },
+  "schemaVersion": "1.0",
+  "thresholds": { "high": 80, "low": 60, "break": null },
+  "testFiles": { "": { "tests": [{ "id": "0", "name": "All tests" }] } },
+  "projectRoot": "D:\\projects\\universum_clinic_task2",
+  "config": {
+    "mutate": ["src/idempotency.js"],
+    "testRunner": "command",
+    "commandRunner": { "command": "node --test tests/unit/idempotency.test.js" },
+    "coverageAnalysis": "off",
+    "concurrency": 2,
+    "reporters": ["clear-text", "progress", "html", "json"],
+    "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+    "allowConsoleColors": true,
+    "checkers": [],
+    "checkerNodeArgs": [],
+    "clearTextReporter": {
+      "allowColor": true,
+      "allowEmojis": false,
+      "logTests": true,
+      "maxTestsToLog": 3,
+      "reportTests": true,
+      "reportMutants": true,
+      "reportScoreTable": true,
+      "skipFull": false
+    },
+    "dashboard": {
+      "baseUrl": "https://dashboard.stryker-mutator.io/api/reports",
+      "reportType": "full"
+    },
+    "dryRunOnly": false,
+    "eventReporter": { "baseDir": "reports/mutation/events" },
+    "ignorePatterns": [],
+    "ignoreStatic": false,
+    "incremental": false,
+    "incrementalFile": "reports/stryker-incremental.json",
+    "force": false,
+    "fileLogLevel": "off",
+    "inPlace": false,
+    "logLevel": "info",
+    "maxConcurrentTestRunners": 9007199254740991,
+    "maxTestRunnerReuse": 0,
+    "mutator": { "plugins": null, "excludedMutations": [] },
+    "plugins": ["@stryker-mutator/*"],
+    "appendPlugins": [],
+    "htmlReporter": { "fileName": "reports/mutation/mutation.html" },
+    "disableTypeChecks": true,
+    "symlinkNodeModules": true,
+    "tempDirName": ".stryker-tmp",
+    "cleanTempDir": true,
+    "testRunnerNodeArgs": [],
+    "thresholds": { "high": 80, "low": 60, "break": null },
+    "timeoutFactor": 1.5,
+    "timeoutMS": 5000,
+    "dryRunTimeoutMinutes": 5,
+    "tsconfigFile": "tsconfig.json",
+    "warnings": true,
+    "disableBail": false,
+    "allowEmpty": false,
+    "ignorers": [],
+    "testFiles": []
+  },
+  "framework": {
+    "name": "StrykerJS",
+    "version": "9.6.1",
+    "branding": {
+      "homepageUrl": "https://stryker-mutator.io",
+      "imageUrl": "data:image/svg+xml;utf8,%3Csvg viewBox='0 0 1458 1458' xmlns='http://www.w3.org/2000/svg' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'%3E%3Cpath fill='none' d='M0 0h1458v1458H0z'/%3E%3CclipPath id='a'%3E%3Cpath d='M0 0h1458v1458H0z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M1458 729c0 402.655-326.345 729-729 729S0 1131.655 0 729C0 326.445 326.345 0 729 0s729 326.345 729 729' fill='%23e74c3c' fill-rule='nonzero'/%3E%3Cpath d='M778.349 1456.15L576.6 1254.401l233-105 85-78.668v-64.332l-257-257-44-187-50-208 251.806-82.793L1076.6 389.401l380.14 379.15c-19.681 367.728-311.914 663.049-678.391 687.599z' fill-opacity='.3'/%3E%3Cpath d='M753.4 329.503c41.79 0 74.579 7.83 97.925 25.444 23.571 18.015 41.69 43.956 55.167 77.097l11.662 28.679 165.733-58.183-14.137-32.13c-26.688-60.655-64.896-108.61-114.191-144.011-49.329-35.423-117.458-54.302-204.859-54.302-50.78 0-95.646 7.376-134.767 21.542-40.093 14.671-74.09 34.79-102.239 60.259-28.84 26.207-50.646 57.06-65.496 92.701-14.718 35.052-22.101 72.538-22.101 112.401 0 72.536 20.667 133.294 61.165 182.704 38.624 47.255 98.346 88.037 179.861 121.291 42.257 17.475 78.715 33.125 109.227 46.994 27.193 12.361 49.294 26.124 66.157 41.751 15.309 14.186 26.497 30.584 33.63 49.258 7.721 20.214 11.16 45.69 11.16 76.402 0 28.021-4.251 51.787-13.591 71.219-8.832 18.374-20.171 33.178-34.523 44.219-14.787 11.374-31.193 19.591-49.393 24.466-19.68 5.359-39.14 7.993-58.69 7.993-29.359 0-54.387-3.407-75.182-10.747-20.112-7.013-37.144-16.144-51.259-27.486-13.618-11.009-24.971-23.766-33.744-38.279-9.64-15.8-17.272-31.924-23.032-48.408l-10.965-31.376-161.669 60.585 10.734 30.124c10.191 28.601 24.197 56.228 42.059 82.748 18.208 27.144 41.322 51.369 69.525 72.745 27.695 21.075 60.904 38.218 99.481 51.041 37.777 12.664 82.004 19.159 132.552 19.159 49.998 0 95.818-8.321 137.611-24.622 42.228-16.471 78.436-38.992 108.835-67.291 30.719-28.597 54.631-62.103 71.834-100.642 17.263-38.56 25.923-79.392 25.923-122.248 0-54.339-8.368-100.37-24.208-138.32-16.29-38.759-38.252-71.661-65.948-98.797-26.965-26.418-58.269-48.835-93.858-67.175-33.655-17.241-69.196-33.11-106.593-47.533-35.934-13.429-65.822-26.601-89.948-39.525-22.153-11.868-40.009-24.21-53.547-37.309-11.429-11.13-19.83-23.678-24.718-37.664-5.413-15.49-7.98-33.423-7.98-53.577 0-40.883 11.293-71.522 37.086-90.539 28.443-20.825 64.985-30.658 109.311-30.658z' fill='%23f1c40f' fill-rule='nonzero'/%3E%3Cpath d='M720 0h18v113h-18zM1458 738v-18h-113v18h113zM720 1345h18v113h-18zM113 738v-18H0v18h113z'/%3E%3C/g%3E%3C/svg%3E"
+    },
+    "dependencies": {}
+  }
+}
