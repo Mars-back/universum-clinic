@@ -104,12 +104,89 @@ SQL-запити та транзакції знаходяться у repository.
 для створення записів INSERT.
 Значення передаються через параметри ?.
 
+### Основні SQL-запити
+
+Отримання списку пацієнтів:
+
+```sql
+SELECT id, name, phone FROM patients ORDER BY id DESC;
+```
+
+Отримання списку лікарів:
+
+```sql
+SELECT id, name, specialization FROM doctors ORDER BY id DESC;
+```
+
+Отримання списку прийомів:
+
+```sql
+SELECT id, patient_id AS patientId, doctor_id AS doctorId, date
+FROM appointments ORDER BY id DESC;
+```
+
+Створення пацієнта:
+
+```sql
+INSERT INTO patients (name, phone) VALUES (?, ?);
+```
+
+Створення лікаря:
+
+```sql
+INSERT INTO doctors (name, specialization) VALUES (?, ?);
+```
+
+Створення прийому:
+
+```sql
+INSERT INTO appointments (patient_id, doctor_id, date)
+VALUES (?, ?, ?);
+```
+
+Перевірка наявності ключа повторного запиту:
+
+```sql
+SELECT request_hash, response_json
+FROM idempotency_records
+WHERE operation = ? AND request_key = ?;
+```
+
+Збереження ключа та результату запиту:
+
+```sql
+INSERT INTO idempotency_records
+    (operation, request_key, request_hash, response_json)
+VALUES (?, ?, ?, ?);
+```
+
+При запуску доступність БД перевіряється запитом:
+
+```sql
+SELECT 1;
+```
+
+Якщо підключення до БД або створення таблиць завершується
+помилкою, сервер не запускається.
+
+### Транзакції та повторні запити
+
 При створенні з Idempotency-Key запис і результат запиту
 зберігаються в одній транзакції.
+
+Для транзакції використовується transaction.immediate().
+Якщо збереження ключа завершується помилкою,
+створення запису також скасовується.
+
+Ключ перевіряється в межах однієї операції.
+Для порівняння даних використовується хеш SHA-256.
+Однаковий ключ з іншими даними для тієї самої операції повертає 409.
 
 При SQLITE_BUSY або SQLITE_LOCKED читання та створення
 з ключем виконуються до трьох спроб.
 Створення без ключа автоматично не повторюється.
+
+Затримка перед повторними спробами 20 та 40 мс.
 
 Якщо спроби вичерпано, повертається 503 та Retry-After.
 
@@ -141,7 +218,5 @@ ID також повертається у заголовку X-Business-Process-
 - Операції одного запиту мають спільний ID.
 - Список прийомів отримується одним SELECT.
 - npm run check проходить без помилок.
-
-База data/clinic.db зберігається після зупинки процесу.
 Для тестів використовується окрема БД :memory:
 та тимчасові файли SQLite.
