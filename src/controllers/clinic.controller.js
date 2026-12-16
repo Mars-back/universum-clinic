@@ -1,25 +1,43 @@
-import * as service from '../services/clinic.service.js';
+import { readKey } from '../idempotency.js';
+import { log } from '../logging/logger.js';
 
-export function getPatients(_request, response) {
-  response.json(service.listPatients());
+function sendCreated(response, result) {
+  response.status(result.replayed ? 200 : 201).json(result.record);
 }
 
-export function createPatient(request, response) {
-  response.status(201).json(service.addPatient(request.body));
-}
+export function createClinicController(service) {
+  return {
+    getPatients(_request, response) {
+      log('controller', 'getPatients');
+      response.json(service.listPatients());
+    },
 
-export function getDoctors(_request, response) {
-  response.json(service.listDoctors());
-}
+    createPatient(request, response) {
+      log('controller', 'createPatient');
+      const key = readKey(request.get('Idempotency-Key'));
+      sendCreated(response, service.addPatient(request.body, key));
+    },
 
-export function createDoctor(request, response) {
-  response.status(201).json(service.addDoctor(request.body));
-}
+    getDoctors(_request, response) {
+      log('controller', 'getDoctors');
+      response.json(service.listDoctors());
+    },
 
-export function getAppointments(_request, response) {
-  response.json(service.listAppointments());
-}
+    createDoctor(request, response) {
+      log('controller', 'createDoctor');
+      const key = readKey(request.get('Idempotency-Key'));
+      sendCreated(response, service.addDoctor(request.body, key));
+    },
 
-export function createAppointment(request, response) {
-  response.status(201).json(service.addAppointment(request.body));
+    getAppointments(_request, response) {
+      log('controller', 'getAppointments');
+      response.json(service.listAppointments());
+    },
+
+    createAppointment(request, response) {
+      log('controller', 'createAppointment');
+      const key = readKey(request.get('Idempotency-Key'));
+      sendCreated(response, service.addAppointment(request.body, key));
+    },
+  };
 }

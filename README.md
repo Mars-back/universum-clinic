@@ -1,74 +1,96 @@
 # Universum Clinic
 
-Мінімальний API обліку пацієнтів: додати пацієнта, лікаря та прийом,
-переглянути їхні списки. SQLite зберігає дані у data/clinic.db.
-База створюється з JavaScript автоматично; пароль і окремий сервер БД не потрібні.
+API для обліку пацієнтів, лікарів та прийомів.
 
-Шлях запиту:
-routes → controllers → services → repositories → database.
-Для трьох пов'язаних таблиць використано один модуль clinic.
+Застосунок працює у двох режимах: прототип на масивах JavaScript та SQLite.
+У режимі SQLite дані зберігаються у файлі data/clinic.db.
 
 ## Запуск
 
-Потрібен Node.js 22 (від 22.13.0) або 24. Команди виконуються з кореня проєкту:
+Потрібен Node.js 22 (від 22.13.0) або 24.
 
 ```powershell
 npm.cmd ci
 npm.cmd start
 ```
 
-Сервер: http://127.0.0.1:3000. Режим розробки: npm.cmd run dev.
+Сервер: http://127.0.0.1:3000.
 
-## Три таблиці
+Запуск прототипу без БД:
 
-| Таблиця      | Поля                            | Призначення |
-| ------------ | ------------------------------- | ----------- |
-| patients     | id, name, phone                 | Пацієнти    |
-| doctors      | id, name, specialization        | Лікарі      |
-| appointments | id, patient_id, doctor_id, date | Прийоми     |
+```powershell
+npm.cmd run start:prototype
+```
 
-Один пацієнт і один лікар можуть мати багато прийомів.
-У прийому є тільки дата YYYY-MM-DD. Функції — створення та список.
+Прототип: http://127.0.0.1:3001.
+Після його перезапуску дані повертаються до початкового стану.
+
+## Структура
+
+routes → controllers → services → repositories → database.
+
+У container.js підключається потрібний repository.
+Для прототипу використовуються масиви, для звичайного запуску — SQLite.
+
+## Таблиці
+
+| Таблиця             | Призначення                                        |
+| ------------------- | -------------------------------------------------- |
+| patients            | Пацієнти                                           |
+| doctors             | Лікарі                                             |
+| appointments        | Прийоми                                            |
+| idempotency_records | Збереження ключів та результатів повторних запитів |
 
 ## API
 
-| Метод | Адреса            | Дані запиту                                        |
-| ----- | ----------------- | -------------------------------------------------- |
-| GET   | /api/patients     | Список пацієнтів                                   |
-| POST  | /api/patients     | {"name":"Олена Петренко","phone":"0501234567"}     |
-| GET   | /api/doctors      | Список лікарів                                     |
-| POST  | /api/doctors      | {"name":"Іван Коваль","specialization":"Терапевт"} |
-| GET   | /api/appointments | Список прийомів                                    |
-| POST  | /api/appointments | {"patientId":1,"doctorId":1,"date":"2026-11-01"}   |
-| GET   | /health           | Перевірка роботи сервера                           |
-| GET   | /version          | SHA коміту на момент запуску                       |
+| Метод | Адреса            | Дія                |
+| ----- | ----------------- | ------------------ |
+| GET   | /api/patients     | Список пацієнтів   |
+| POST  | /api/patients     | Додавання пацієнта |
+| GET   | /api/doctors      | Список лікарів     |
+| POST  | /api/doctors      | Додавання лікаря   |
+| GET   | /api/appointments | Список прийомів    |
+| POST  | /api/appointments | Створення прийому  |
+| GET   | /health           | Перевірка сервера  |
+| GET   | /version          | SHA коміту         |
 
-Успішне створення — HTTP 201, список — 200, неправильне введення — 400.
-Після зміни коміту перезапусти сервер, щоб /version показував новий SHA.
-
-Приклад додавання пацієнта у PowerShell:
+Приклад створення пацієнта:
 
 ```powershell
-$body = '{"name":"Olena Petrenko","phone":"0501234567"}'
-Invoke-RestMethod http://127.0.0.1:3000/api/patients -Method Post -ContentType 'application/json' -Body $body
-Invoke-RestMethod http://127.0.0.1:3000/api/patients
+$body = '{"name":"Test Marian","phone":"0950733514"}'
+$headers = @{"Idempotency-Key" = "patient-001"}
+
+Invoke-RestMethod http://127.0.0.1:3000/api/patients -Method Post -ContentType 'application/json' -Headers $headers -Body $body
 ```
 
-## Де виконано вимоги завдання 1
+Повторний запит з однаковим ключем та даними повертає наявний запис.
 
-| Вимога                   | Де                                              | Що це дає                                        |
-| ------------------------ | ----------------------------------------------- | ------------------------------------------------ |
-| Ідея, запуск, пакети     | README.md, package.json, package-lock.json      | Зрозумілий і відтворюваний проєкт                |
-| Стиль, форматтер, лінтер | .prettierrc.json, eslint.config.js              | Однакове оформлення та пошук помилок             |
-| Hooks commit/push        | .husky/pre-commit, .husky/pre-push              | Автоматичний npm run check                       |
-| Smoke і тести            | scripts/smoke-test.js, tests/clinic.test.js     | Реальний HTTP та перевірка SQLite                |
-| Перевірка синтаксису     | package.json: build                             | Перевірка синтаксису server.js                   |
-| Власні стандарти         | standards/quality-checks.md                     | Формат spec/ADR, стиль і перелік перевірок       |
-| Специфікація             | standards/spec.md                               | Модулі, таблиці, зв'язки та сценарії             |
-| ADR і DoD                | standards/adr/, standards/definition-of-done.md | Обґрунтування рішення й ознаки готовності        |
-| Аудит                    | standards/architecture-audit.md                 | Відповідність структури та перевірка залежностей |
-| Захист і здача           | Окремий документ DEFENSE                        | Результати перевірок, SHA та посилання на PR     |
+## HTTP-статуси
 
-npm.cmd run check: формат → ESLint → build → smoke → тести.
-За наявності GNU Make команда make check запускає той самий конвеєр. CI у .github/workflows/ci.yml
-виконує його на GitHub після push/PR.
+| Статус | Значення                               |
+| ------ | -------------------------------------- |
+| 200    | Список або результат повторного запиту |
+| 201    | Запис створено                         |
+| 400    | Неправильні дані                       |
+| 404    | Маршрут не знайдено                    |
+| 409    | Ключ вже використаний з іншими даними  |
+| 500    | Внутрішня помилка                      |
+| 503    | База тимчасово недоступна              |
+
+## Логування
+
+Кожен HTTP-запит отримує businessProcessId.
+ID передається через AsyncLocalStorage та повертається у заголовку
+X-Business-Process-Id.
+
+Логи містять назву операції, результат та тривалість.
+Особисті дані пацієнтів у логах не зберігаються.
+
+## Перевірки
+
+```powershell
+npm.cmd run check
+```
+
+Перевіряються форматування, ESLint, синтаксис, smoke-test та автоматичні тести.
+Перед commit та push перевірки запускаються через Husky.

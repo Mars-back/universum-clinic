@@ -16,7 +16,12 @@ before(async () => {
 });
 
 beforeEach(() => {
-  db.exec('DELETE FROM appointments; DELETE FROM doctors; DELETE FROM patients;');
+  db.exec(`
+    DELETE FROM idempotency_records;
+    DELETE FROM appointments;
+    DELETE FROM doctors;
+    DELETE FROM patients;
+  `);
 });
 
 after(async () => {
@@ -123,11 +128,17 @@ test('Неправильні дата та ідентифікатори відх
   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM appointments').get().total, 0);
 });
 
-test('У базі рівно три таблиці', () => {
+test('У базі є всі необхідні таблиці', () => {
   const tables = db
     .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
     .all();
-  assert.deepEqual(tables, [{ name: 'appointments' }, { name: 'doctors' }, { name: 'patients' }]);
+
+  assert.deepEqual(tables, [
+    { name: 'appointments' },
+    { name: 'doctors' },
+    { name: 'idempotency_records' },
+    { name: 'patients' },
+  ]);
 });
 
 test('Health, version, невідома адреса та пошкоджений JSON', async () => {
