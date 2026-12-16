@@ -3,3 +3,5 @@ data/
 coverage/
 .husky/_/
 *.log
+.stryker-tmp/
+reports/

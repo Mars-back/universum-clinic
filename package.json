@@ -16,9 +16,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:smoke": "node scripts/smoke-test.js",
-    "test": "node --test tests/clinic.test.js tests/prototype.test.js tests/idempotency.test.js tests/logging.test.js tests/database.test.js",
+    "test": "node --test tests/clinic.test.js tests/prototype.test.js tests/idempotency.test.js tests/logging.test.js tests/database.test.js tests/unit/idempotency.test.js tests/e2e/server.test.js",
     "check": "npm run format:check && npm run lint && npm run build && npm run test:smoke && npm test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:unit": "node --test tests/unit/idempotency.test.js",
+    "mutation": "stryker run",
+    "test:e2e": "node --test tests/e2e/server.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/idempotency.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/unit/idempotency.test.js",
+    "test:integration": "node --test tests/clinic.test.js tests/prototype.test.js tests/idempotency.test.js tests/logging.test.js tests/database.test.js"
   },
   "dependencies": {
     "better-sqlite3": "12.11.1",
@@ -26,6 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@stryker-mutator/core": "9.6.1",
     "eslint": "10.13.0",
     "globals": "16.5.0",
     "husky": "9.1.7",
