@@ -7,6 +7,7 @@ import { after, test } from 'node:test';
 import Database from 'better-sqlite3';
 import { createContainer } from '../src/container.js';
 import { createClinicRepository } from '../src/repositories/clinic.repository.js';
+import { migrate } from '../src/config/migrations.js';
 
 process.env.NODE_ENV = 'test';
 
@@ -122,5 +123,25 @@ test('Реальне блокування SQLite повертає 503, післ�
     connection.close();
 
     rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('Повторна міграція не видаляє наявні записи', () => {
+  const connection = new Database(':memory:');
+
+  try {
+    migrate(connection);
+
+    assert.equal(connection.pragma('user_version', { simple: true }), 1);
+
+    connection
+      .prepare('INSERT INTO patients (name, phone) VALUES (?, ?)')
+      .run('Test', '0500000000');
+
+    migrate(connection);
+
+    assert.equal(connection.prepare('SELECT COUNT(*) AS total FROM patients').get().total, 1);
+  } finally {
+    connection.close();
   }
 });

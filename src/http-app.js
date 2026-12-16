@@ -8,15 +8,17 @@ import { requestContext, restoreContext } from './middleware/request-context.js'
 
 export function createHttpApp(controller) {
   const app = express();
-  let sha;
+  let sha = process.env.RENDER_GIT_COMMIT || process.env.APP_SHA;
 
-  try {
-    sha = execFileSync('git', ['rev-parse', 'HEAD'], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-  } catch {
-    sha = 'uncommitted';
+  if (!sha) {
+    try {
+      sha = execFileSync('git', ['rev-parse', 'HEAD'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+    } catch {
+      sha = 'uncommitted';
+    }
   }
 
   app.use(requestContext);
