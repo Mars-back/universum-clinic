@@ -1,25 +1,27 @@
-import * as service from '../services/clinic.service.js';
+export function createClinicController(service) {
+  return {
+    getPatients(_request, response) {
+      response.json(service.listPatients());
+    },
 
-export function getPatients(_request, response) {
-  response.json(service.listPatients());
-}
+    createPatient(request, response) {
+      response.status(201).json(service.addPatient(request.body));
+    },
 
-export function createPatient(request, response) {
-  response.status(201).json(service.addPatient(request.body));
-}
+    getDoctors(_request, response) {
+      response.json(service.listDoctors());
+    },
 
-export function getDoctors(_request, response) {
-  response.json(service.listDoctors());
-}
+    createDoctor(request, response) {
+      response.status(201).json(service.addDoctor(request.body));
+    },
 
-export function createDoctor(request, response) {
-  response.status(201).json(service.addDoctor(request.body));
-}
+    getAppointments(_request, response) {
+      response.json(service.listAppointments());
+    },
 
-export function getAppointments(_request, response) {
-  response.json(service.listAppointments());
-}
-
-export function createAppointment(request, response) {
-  response.status(201).json(service.addAppointment(request.body));
+    createAppointment(request, response) {
+      response.status(201).json(service.addAppointment(request.body));
+    },
+  };
 }

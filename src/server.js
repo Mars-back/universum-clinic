@@ -1,6 +1,8 @@
-import app from './app.js';
+import db from './config/database.js';
+import { createClinicRepository } from './repositories/clinic.repository.js';
+import { createContainer } from './container.js';
 
-const port = Number(process.env.PORT ?? 3000);
-const server = app.listen(port, '127.0.0.1', () => {
-  console.log(`Server: http://127.0.0.1:${server.address().port}`);
-});
+const repository = createClinicRepository(db);
+const app = createContainer(repository);
+
+export default app;
