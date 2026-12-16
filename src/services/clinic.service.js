@@ -1,4 +1,5 @@
 import { invalid } from '../errors.js';
+import { log } from '../logging/logger.js';
 
 function text(value, field) {
   if (typeof value !== 'string' || !value.trim()) {
@@ -11,29 +12,39 @@ function text(value, field) {
 export function createClinicService(repository) {
   return {
     listPatients() {
+      log('service', 'listPatients');
       return repository.findPatients();
     },
 
-    addPatient(data) {
-      return repository.insertPatient(text(data?.name, 'ПІБ'), text(data?.phone, 'Телефон'));
+    addPatient(data, key) {
+      log('service', 'addPatient');
+
+      return repository.insertPatient(text(data?.name, 'ПІБ'), text(data?.phone, 'Телефон'), key);
     },
 
     listDoctors() {
+      log('service', 'listDoctors');
       return repository.findDoctors();
     },
 
-    addDoctor(data) {
+    addDoctor(data, key) {
+      log('service', 'addDoctor');
+
       return repository.insertDoctor(
         text(data?.name, 'ПІБ'),
         text(data?.specialization, 'Спеціалізація'),
+        key,
       );
     },
 
     listAppointments() {
+      log('service', 'listAppointments');
       return repository.findAppointments();
     },
 
-    addAppointment(data) {
+    addAppointment(data, key) {
+      log('service', 'addAppointment');
+
       const patientId = data?.patientId;
       const doctorId = data?.doctorId;
       const date = text(data?.date, 'Дата');
@@ -57,15 +68,7 @@ export function createClinicService(repository) {
         throw invalid('Дата має існувати та мати формат YYYY-MM-DD.');
       }
 
-      try {
-        return repository.insertAppointment(patientId, doctorId, date);
-      } catch (error) {
-        if (error.code === 'SQLITE_CONSTRAINT_FOREIGNKEY') {
-          throw invalid('Пацієнта або лікаря з таким id немає.');
-        }
-
-        throw error;
-      }
+      return repository.insertAppointment(patientId, doctorId, date, key);
     },
   };
 }

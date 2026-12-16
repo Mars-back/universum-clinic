@@ -1,8 +1,19 @@
-import db from './config/database.js';
-import { createClinicRepository } from './repositories/clinic.repository.js';
-import { createContainer } from './container.js';
+import app from './app.js';
+import { log } from './logging/logger.js';
 
-const repository = createClinicRepository(db);
-const app = createContainer(repository);
+const port = Number(process.env.PORT ?? 3000);
 
-export default app;
+const server = app.listen(port, '127.0.0.1', () => {
+  log('server', 'started', {
+    mode: 'sqlite',
+    port: server.address().port,
+  });
+});
+
+server.on('error', (error) => {
+  log('server', 'failed', {
+    code: error.code ?? 'SERVER_ERROR',
+  });
+
+  process.exitCode = 1;
+});
