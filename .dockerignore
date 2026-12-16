@@ -1,0 +1,10 @@
+node_modules
+data
+.git
+.husky
+.stryker-tmp
+reports
+coverage
+.env
+.env.*
+*.log
