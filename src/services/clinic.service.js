@@ -9,11 +9,11 @@ function text(value, field) {
   return value.trim();
 }
 
-export function createClinicService(repository) {
+export function createClinicService(repository, reader) {
   return {
-    listPatients() {
+    listPatients(query) {
       log('service', 'listPatients');
-      return repository.findPatients();
+      return reader.listPatients(query);
     },
 
     addPatient(data, key) {
@@ -22,9 +22,9 @@ export function createClinicService(repository) {
       return repository.insertPatient(text(data?.name, 'ПІБ'), text(data?.phone, 'Телефон'), key);
     },
 
-    listDoctors() {
+    listDoctors(query) {
       log('service', 'listDoctors');
-      return repository.findDoctors();
+      return reader.listDoctors(query);
     },
 
     addDoctor(data, key) {
@@ -37,9 +37,9 @@ export function createClinicService(repository) {
       );
     },
 
-    listAppointments() {
+    listAppointments(query) {
       log('service', 'listAppointments');
-      return repository.findAppointments();
+      return reader.listAppointments(query);
     },
 
     addAppointment(data, key) {

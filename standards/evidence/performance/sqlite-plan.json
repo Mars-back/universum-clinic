@@ -1,0 +1,70 @@
+{
+  "queries": [
+    {
+      "name": "appointments-before",
+      "rows": 5000,
+      "averageMs": 3.2698,
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 216,
+          "detail": "SCAN appointments"
+        }
+      ]
+    },
+    {
+      "name": "appointments-after",
+      "rows": 100,
+      "averageMs": 0.0693,
+      "plan": [
+        {
+          "id": 9,
+          "parent": 0,
+          "notused": 216,
+          "detail": "SCAN appointments"
+        }
+      ]
+    },
+    {
+      "name": "patients-before",
+      "rows": 1000,
+      "averageMs": 0.5362,
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 216,
+          "detail": "SCAN patients"
+        }
+      ]
+    },
+    {
+      "name": "patients-after",
+      "rows": 100,
+      "averageMs": 0.0568,
+      "plan": [
+        {
+          "id": 9,
+          "parent": 0,
+          "notused": 216,
+          "detail": "SCAN patients"
+        }
+      ]
+    }
+  ],
+  "indexes": {
+    "patients": [],
+    "doctors": [],
+    "appointments": [],
+    "idempotency": [
+      {
+        "seq": 0,
+        "name": "sqlite_autoindex_idempotency_records_1",
+        "unique": 1,
+        "origin": "pk",
+        "partial": 0
+      }
+    ]
+  }
+}

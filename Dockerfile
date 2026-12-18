@@ -11,6 +11,7 @@ RUN npm ci --omit=dev --ignore-scripts \
     && npm rebuild better-sqlite3
 
 COPY --chown=node:node src ./src
+COPY --chown=node:node packages ./packages
 
 RUN chown node:node /app
 

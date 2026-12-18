@@ -1,0 +1,315 @@
+{
+  "label": "baseline",
+  "profile": false,
+  "environment": {
+    "node": "v22.22.2",
+    "os": "win32",
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz"
+  },
+  "dataset": {
+    "patients": 1000,
+    "doctors": 50,
+    "appointments": 5000
+  },
+  "concurrency": 10,
+  "requests": 1000,
+  "runs": [
+    {
+      "version": {
+        "sha": "80e4529acc2e64f268b28f6f741c9bf77787dc18"
+      },
+      "p50": 42.13,
+      "p95": 64.09,
+      "p99": 79.73,
+      "requestsPerSecond": 219.54,
+      "errors": 0,
+      "byOperation": {
+        "appointments": {
+          "requests": 600,
+          "p50": 41.69,
+          "p95": 60.85,
+          "p99": 76.99,
+          "meanRows": 5049.5,
+          "meanBytes": 310379.4
+        },
+        "patients": {
+          "requests": 200,
+          "p50": 42.63,
+          "p95": 63.02,
+          "p99": 73.14,
+          "meanRows": 1000,
+          "meanBytes": 53680
+        },
+        "doctors": {
+          "requests": 100,
+          "p50": 42.92,
+          "p95": 64.09,
+          "p99": 71.94,
+          "meanRows": 50,
+          "meanBytes": 3633
+        },
+        "create": {
+          "requests": 100,
+          "p50": 42.96,
+          "p95": 64.69,
+          "p99": 79.73,
+          "meanRows": 1,
+          "meanBytes": 58
+        }
+      },
+      "metrics": {
+        "wallMs": 4583.75,
+        "cpuMs": 4610,
+        "cpuPercent": 100.57,
+        "eventLoopActiveMs": 4554.75,
+        "eventLoopIdleMs": 29.06,
+        "peakRssMiB": 81.34,
+        "heapUsedMiB": 13.98
+      },
+      "counts": {
+        "patients": 1000,
+        "doctors": 50,
+        "appointments": 5100,
+        "idempotency_records": 100
+      },
+      "indexes": {
+        "patients": [],
+        "doctors": [],
+        "appointments": [],
+        "idempotency_records": [
+          {
+            "seq": 0,
+            "name": "sqlite_autoindex_idempotency_records_1",
+            "unique": 1,
+            "origin": "pk",
+            "partial": 0
+          }
+        ]
+      },
+      "plans": {
+        "appointments": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 216,
+            "detail": "SCAN appointments"
+          }
+        ],
+        "patients": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 216,
+            "detail": "SCAN patients"
+          }
+        ],
+        "idempotency": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 39,
+            "detail": "SEARCH idempotency_records USING INDEX sqlite_autoindex_idempotency_records_1 (operation=? AND request_key=?)"
+          }
+        ]
+      }
+    },
+    {
+      "version": {
+        "sha": "80e4529acc2e64f268b28f6f741c9bf77787dc18"
+      },
+      "p50": 44.24,
+      "p95": 54.1,
+      "p99": 73.81,
+      "requestsPerSecond": 214.33,
+      "errors": 0,
+      "byOperation": {
+        "appointments": {
+          "requests": 600,
+          "p50": 43.69,
+          "p95": 53.17,
+          "p99": 77.26,
+          "meanRows": 5049.49,
+          "meanBytes": 310379.21
+        },
+        "patients": {
+          "requests": 200,
+          "p50": 44.76,
+          "p95": 55.31,
+          "p99": 71.63,
+          "meanRows": 1000,
+          "meanBytes": 53680
+        },
+        "doctors": {
+          "requests": 100,
+          "p50": 45.19,
+          "p95": 54.06,
+          "p99": 72.34,
+          "meanRows": 50,
+          "meanBytes": 3633
+        },
+        "create": {
+          "requests": 100,
+          "p50": 45.17,
+          "p95": 55.03,
+          "p99": 72.54,
+          "meanRows": 1,
+          "meanBytes": 58
+        }
+      },
+      "metrics": {
+        "wallMs": 4666.54,
+        "cpuMs": 4812,
+        "cpuPercent": 103.12,
+        "eventLoopActiveMs": 4665.75,
+        "eventLoopIdleMs": 0.84,
+        "peakRssMiB": 84.59,
+        "heapUsedMiB": 14.04
+      },
+      "counts": {
+        "patients": 1000,
+        "doctors": 50,
+        "appointments": 5100,
+        "idempotency_records": 100
+      },
+      "indexes": {
+        "patients": [],
+        "doctors": [],
+        "appointments": [],
+        "idempotency_records": [
+          {
+            "seq": 0,
+            "name": "sqlite_autoindex_idempotency_records_1",
+            "unique": 1,
+            "origin": "pk",
+            "partial": 0
+          }
+        ]
+      },
+      "plans": {
+        "appointments": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 216,
+            "detail": "SCAN appointments"
+          }
+        ],
+        "patients": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 216,
+            "detail": "SCAN patients"
+          }
+        ],
+        "idempotency": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 39,
+            "detail": "SEARCH idempotency_records USING INDEX sqlite_autoindex_idempotency_records_1 (operation=? AND request_key=?)"
+          }
+        ]
+      }
+    },
+    {
+      "version": {
+        "sha": "80e4529acc2e64f268b28f6f741c9bf77787dc18"
+      },
+      "p50": 42.91,
+      "p95": 49.06,
+      "p99": 53.85,
+      "requestsPerSecond": 224.61,
+      "errors": 0,
+      "byOperation": {
+        "appointments": {
+          "requests": 600,
+          "p50": 42.39,
+          "p95": 47.79,
+          "p99": 52.53,
+          "meanRows": 5049.49,
+          "meanBytes": 310379.21
+        },
+        "patients": {
+          "requests": 200,
+          "p50": 43.32,
+          "p95": 50.39,
+          "p99": 52.71,
+          "meanRows": 1000,
+          "meanBytes": 53680
+        },
+        "doctors": {
+          "requests": 100,
+          "p50": 43.51,
+          "p95": 50.01,
+          "p99": 54.34,
+          "meanRows": 50,
+          "meanBytes": 3633
+        },
+        "create": {
+          "requests": 100,
+          "p50": 43.72,
+          "p95": 49.46,
+          "p99": 67.5,
+          "meanRows": 1,
+          "meanBytes": 58
+        }
+      },
+      "metrics": {
+        "wallMs": 4452.93,
+        "cpuMs": 4672,
+        "cpuPercent": 104.92,
+        "eventLoopActiveMs": 4452.29,
+        "eventLoopIdleMs": 0.69,
+        "peakRssMiB": 98.06,
+        "heapUsedMiB": 32.27
+      },
+      "counts": {
+        "patients": 1000,
+        "doctors": 50,
+        "appointments": 5100,
+        "idempotency_records": 100
+      },
+      "indexes": {
+        "patients": [],
+        "doctors": [],
+        "appointments": [],
+        "idempotency_records": [
+          {
+            "seq": 0,
+            "name": "sqlite_autoindex_idempotency_records_1",
+            "unique": 1,
+            "origin": "pk",
+            "partial": 0
+          }
+        ]
+      },
+      "plans": {
+        "appointments": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 216,
+            "detail": "SCAN appointments"
+          }
+        ],
+        "patients": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 216,
+            "detail": "SCAN patients"
+          }
+        ],
+        "idempotency": [
+          {
+            "id": 3,
+            "parent": 0,
+            "notused": 39,
+            "detail": "SEARCH idempotency_records USING INDEX sqlite_autoindex_idempotency_records_1 (operation=? AND request_key=?)"
+          }
+        ]
+      }
+    }
+  ]
+}
