@@ -16,14 +16,18 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:smoke": "node scripts/smoke-test.js",
-    "test": "node --test tests/clinic.test.js tests/prototype.test.js tests/idempotency.test.js tests/logging.test.js tests/database.test.js tests/unit/idempotency.test.js tests/e2e/server.test.js",
-    "check": "npm run format:check && npm run lint && npm run build && npm run test:smoke && npm test",
+    "test": "node --test tests/clinic.test.js tests/prototype.test.js tests/idempotency.test.js tests/logging.test.js tests/database.test.js tests/unit/idempotency.test.js tests/unit/clinic-reader.test.js tests/e2e/server.test.js",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run test:smoke && npm test",
     "prepare": "husky",
-    "test:unit": "node --test tests/unit/idempotency.test.js",
+    "test:unit": "node --test tests/unit/idempotency.test.js tests/unit/clinic-reader.test.js",
     "mutation": "stryker run",
     "test:e2e": "node --test tests/e2e/server.test.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/idempotency.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/unit/idempotency.test.js",
-    "test:integration": "node --test tests/clinic.test.js tests/prototype.test.js tests/idempotency.test.js tests/logging.test.js tests/database.test.js"
+    "test:integration": "node --test tests/clinic.test.js tests/prototype.test.js tests/idempotency.test.js tests/logging.test.js tests/database.test.js",
+    "typecheck": "tsc --noEmit --strict --target ES2022 --module NodeNext packages/clinic-reader/index.ts",
+    "load": "node scripts/performance.js --label=load",
+    "profile": "node scripts/performance.js --label=load --profile",
+    "plan": "node scripts/sqlite-plan.js"
   },
   "dependencies": {
     "better-sqlite3": "12.11.1",
@@ -35,6 +39,7 @@
     "eslint": "10.13.0",
     "globals": "16.5.0",
     "husky": "9.1.7",
-    "prettier": "3.9.10"
+    "prettier": "3.9.10",
+    "typescript": "5.9.3"
   }
 }

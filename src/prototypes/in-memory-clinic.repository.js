@@ -40,16 +40,16 @@ export function createMemoryRepository() {
   }
 
   return {
-    findPatients() {
-      return patients.slice();
+    findPatients(limit = 100, offset = 0) {
+      return patients.slice(offset, offset + limit);
     },
 
     insertPatient(name, phone, key) {
       return create('patients', { name, phone }, key, () => insert(patients, { name, phone }));
     },
 
-    findDoctors() {
-      return doctors.slice();
+    findDoctors(limit = 100, offset = 0) {
+      return doctors.slice(offset, offset + limit);
     },
 
     insertDoctor(name, specialization, key) {
@@ -58,8 +58,8 @@ export function createMemoryRepository() {
       );
     },
 
-    findAppointments() {
-      return appointments.slice();
+    findAppointments(limit = 100, offset = 0) {
+      return appointments.slice(offset, offset + limit);
     },
 
     insertAppointment(patientId, doctorId, date, key) {

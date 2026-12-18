@@ -127,9 +127,11 @@ export function createClinicRepository(db) {
   }
 
   return {
-    findPatients() {
+    findPatients(limit = 100, offset = 0) {
       return execute('findPatients', () =>
-        db.prepare('SELECT id, name, phone FROM patients ORDER BY id DESC').all(),
+        db
+          .prepare('SELECT id, name, phone FROM patients ORDER BY id DESC LIMIT ? OFFSET ?')
+          .all(limit, offset),
       );
     },
 
@@ -143,9 +145,11 @@ export function createClinicRepository(db) {
       });
     },
 
-    findDoctors() {
+    findDoctors(limit = 100, offset = 0) {
       return execute('findDoctors', () =>
-        db.prepare('SELECT id, name, specialization FROM doctors ORDER BY id DESC').all(),
+        db
+          .prepare('SELECT id, name, specialization FROM doctors ORDER BY id DESC LIMIT ? OFFSET ?')
+          .all(limit, offset),
       );
     },
 
@@ -159,16 +163,17 @@ export function createClinicRepository(db) {
       });
     },
 
-    findAppointments() {
+    findAppointments(limit = 100, offset = 0) {
       return execute('findAppointments', () =>
         db
           .prepare(
             `
             SELECT id, patient_id AS patientId, doctor_id AS doctorId, date
             FROM appointments ORDER BY id DESC
+            LIMIT ? OFFSET ?
           `,
           )
-          .all(),
+          .all(limit, offset),
       );
     },
 

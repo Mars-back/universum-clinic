@@ -1,4 +1,4 @@
-.PHONY: check test unit integration e2e mutation coverage deps
+.PHONY: check test unit integration e2e mutation coverage deps load profile plan
 
 node_modules/.package-lock.json: package.json package-lock.json
 	npm ci
@@ -25,3 +25,12 @@ mutation: deps
 
 coverage: deps
 	npm run test:coverage
+
+load: deps
+	npm run load
+
+profile: deps
+	npm run profile
+
+plan: deps
+	npm run plan

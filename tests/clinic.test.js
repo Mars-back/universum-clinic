@@ -165,3 +165,39 @@ test('Health, version, невідома адреса та пошкоджений
   assert.equal(typeof (await malformed.json()).error, 'string');
   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM patients').get().total, 0);
 });
+
+test('Списки підтримують пагінацію', async () => {
+  const patient = db.prepare('INSERT INTO patients (name, phone) VALUES (?, ?)');
+
+  const doctor = db.prepare('INSERT INTO doctors (name, specialization) VALUES (?, ?)');
+
+  const appointment = db.prepare(
+    'INSERT INTO appointments (patient_id, doctor_id, date) VALUES (?, ?, ?)',
+  );
+
+  db.transaction(() => {
+    for (let i = 1; i <= 205; i++) {
+      patient.run('Patient ' + i, '000' + i);
+      doctor.run('Doctor ' + i, 'Test');
+      appointment.run(i, i, '2026-01-01');
+    }
+  })();
+
+  for (const path of ['/patients', '/doctors', '/appointments']) {
+    const first = await get('/api' + path);
+    assert.equal(first.status, 200);
+    assert.equal((await first.json()).length, 100);
+
+    const second = await get('/api' + path + '?limit=2&offset=2');
+    assert.equal(second.status, 200);
+
+    assert.deepEqual(
+      (await second.json()).map((item) => item.id),
+      [203, 202],
+    );
+
+    const invalid = await get('/api' + path + '?limit=201');
+    assert.equal(invalid.status, 400);
+    await invalid.json();
+  }
+});

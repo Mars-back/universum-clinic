@@ -100,3 +100,19 @@ test('Прототип відхиляє неправильні дані', async 
   assert.equal(appointment.status, 400);
   await appointment.json();
 });
+
+test('Прототип підтримує пагінацію', async () => {
+  for (const path of ['/patients', '/doctors', '/appointments']) {
+    const response = await get(path);
+    const items = await response.json();
+
+    const page = await get(path + '?limit=1&offset=1');
+
+    assert.equal(page.status, 200);
+    assert.deepEqual(await page.json(), items.slice(1, 2));
+
+    const invalid = await get(path + '?limit=0');
+    assert.equal(invalid.status, 400);
+    await invalid.json();
+  }
+});

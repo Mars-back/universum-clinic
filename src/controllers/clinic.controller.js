@@ -7,9 +7,9 @@ function sendCreated(response, result) {
 
 export function createClinicController(service) {
   return {
-    getPatients(_request, response) {
+    getPatients(request, response) {
       log('controller', 'getPatients');
-      response.json(service.listPatients());
+      response.json(service.listPatients(request.query));
     },
 
     createPatient(request, response) {
@@ -18,9 +18,9 @@ export function createClinicController(service) {
       sendCreated(response, service.addPatient(request.body, key));
     },
 
-    getDoctors(_request, response) {
+    getDoctors(request, response) {
       log('controller', 'getDoctors');
-      response.json(service.listDoctors());
+      response.json(service.listDoctors(request.query));
     },
 
     createDoctor(request, response) {
@@ -29,9 +29,9 @@ export function createClinicController(service) {
       sendCreated(response, service.addDoctor(request.body, key));
     },
 
-    getAppointments(_request, response) {
+    getAppointments(request, response) {
       log('controller', 'getAppointments');
-      response.json(service.listAppointments());
+      response.json(service.listAppointments(request.query));
     },
 
     createAppointment(request, response) {
